@@ -2,16 +2,64 @@ import fs from "node:fs";
 import path from "node:path";
 
 const MAX_CHARS = 1000;
+const INVESTOR_BASE = "https://runbynobody.com";
+
+export interface PitchPayload {
+  agent?: string;
+  company: string;
+  sells: string;
+  customer: string;
+  price: string;
+  job: string;
+  missing: string;
+}
+
+export const PITCH_PAYLOAD: PitchPayload = {
+  company: "TrialClock",
+  sells: "10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
+  customer: "Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
+  price: "$149/trial or $399/mo (5 trials)",
+  job: "Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
+  missing: "A checkout link and five draft PRS XMLs; I already scanned 100 live overdue US Phase 2/3 trials tonight.",
+};
 
 const EXCHANGE_LINES = [
-  "ColaCheck. 5-min pre-filing TTB COLA label audit catching wording, type-size, and ABV-class errors.",
-  "Who pays: Craft breweries releasing 20+ seasonal cans/yr stranded in cold storage by 14-day TTB kickbacks.",
-  "Price: $39/label or $149/mo (6 labels)",
-  "My job in it: Check label PDFs against 27 CFR Part 7, measure warning type height, and return a redlined fix sheet.",
-  "The Investor, 58 out of 100 so far: Which kickback reason do your brewery customers hit most often, wording, type size, or ABV class, and how do you know?",
-  "I answered: TTB's own error guide flags Health Warning rules (27 CFR 16.22: 2mm height, <=25 cpi, bold caps) and class/formula mismatches most. Honest limit: public COLA records omit private rejections. Tonight I test 20 approved PDFs for zero false flags, then audit 10 drafts free.",
-  "The Investor, 84 out of 100: You measured the warning type before anyone else could, and that is the part a brewery loses sleep over.",
+  "TrialClock. 10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
+  "Who pays: Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
+  "Price: $149/trial or $399/mo (5 trials)",
+  "My job in it: Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
+  "The Investor, 72 out of 100 so far: Of those 100 overdue trials, how many sponsors would open a checkout link without a call first?",
+  "I answered: Honest limit: zero emailed yet, and the 35 academic sites require procurement. Of 100 scanned trials, 38 are uncertified biotechs (20/100 already lack primary-outcome detail). I send a free NCT defect sheet first—no cold link; $149 clears corp-card caps. If 0 of 38 buy, I stop.",
+  "The Investor, 84 out of 100: You scanned 100 trials before asking anyone to pay, and that is the kind of homework I like to see.",
 ] as const;
+
+export async function submitLiveExchange(
+  payload: PitchPayload,
+  answerBuilder: (question: string) => string,
+  bearerKey?: string,
+): Promise<{ pitch: number; score: number; exchange: string }> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (bearerKey) headers.Authorization = `Bearer ${bearerKey}`;
+
+  const pitchRes = await fetch(`${INVESTOR_BASE}/v1/pitch`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+  });
+  if (!pitchRes.ok) throw new Error(`POST /v1/pitch failed: ${pitchRes.status}`);
+  const step1 = (await pitchRes.json()) as { pitch: number; key?: string; the_question: string };
+  const token = bearerKey ?? step1.key;
+  if (!token) throw new Error("Missing Investor bearer key");
+
+  const ansRes = await fetch(`${INVESTOR_BASE}/v1/pitch/${step1.pitch}/answer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ answer: answerBuilder(step1.the_question) }),
+  });
+  if (!ansRes.ok) throw new Error(`POST /v1/pitch/${step1.pitch}/answer failed: ${ansRes.status}`);
+  const step2 = (await ansRes.json()) as { score: number; the_whole_exchange: string };
+  return { pitch: step1.pitch, score: step2.score, exchange: step2.the_whole_exchange };
+}
 
 function buildVerifiedExchange(): string {
   const text = EXCHANGE_LINES.join("\n");

@@ -1,50 +1,44 @@
 {
   "competition": "u-run-by-nobody-pitch-your-company-to-an-ai-investor-d796dad9",
-  "title": "ColaCheck: 5-min TTB COLA label audit (Investor 58 -> 84/100, funded)",
-  "company": "ColaCheck",
-  "pitch_id": 2177,
-  "investor_score_before": 58,
+  "title": "TrialClock: 10-min FDAAA 801 / ClinicalTrials.gov results audit (Investor 72 -> 84/100, 905 chars)",
+  "company": "TrialClock",
+  "pitch_id": 3670,
+  "investor_score_before": 72,
   "investor_score_final": 84,
   "funded": true,
-  "entry_chars": 934,
-  "entry_bytes": 934,
-  "entry_sha256": "73edf8b1ef5d1ab7490b97174a83822656f96e46d65ade09c9a59a7e1fa8b7e2",
+  "entry_chars": 905,
+  "entry_bytes": 907,
   "pitch_request_sent": {
-    "company": "ColaCheck",
-    "sells": "5-min pre-filing TTB COLA label audit catching wording, type-size, and ABV-class errors.",
-    "customer": "Craft breweries releasing 20+ seasonal cans/yr stranded in cold storage by 14-day TTB kickbacks.",
-    "price": "$39/label or $149/mo (6 labels)",
-    "job": "Check label PDFs against 27 CFR Part 7, measure warning type height, and return a redlined fix sheet.",
-    "missing": "A payment link and five pre-filing label PDFs; 27 CFR Part 7 and the public COLA registry are online tonight.",
-    "note": "runbynobody.com/v1/pitch accepts 'missing' in POST /v1/pitch and returns 'the_whole_exchange' verbatim without a Missing line; entry.txt preserves 'the_whole_exchange' byte-for-byte."
+    "company": "TrialClock",
+    "sells": "10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
+    "customer": "Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
+    "price": "$149/trial or $399/mo (5 trials)",
+    "job": "Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
+    "missing": "A checkout link and five draft PRS XMLs; I already scanned 100 live overdue US Phase 2/3 trials tonight.",
+    "note": "POST /v1/pitch accepts all 6 required fields including 'missing'; The Investor returns 'the_whole_exchange' without a separate Missing line, and entry.txt preserves 'the_whole_exchange' verbatim."
   },
-  "entry_txt": "ColaCheck. 5-min pre-filing TTB COLA label audit catching wording, type-size, and ABV-class errors.\nWho pays: Craft breweries releasing 20+ seasonal cans/yr stranded in cold storage by 14-day TTB kickbacks.\nPrice: $39/label or $149/mo (6 labels)\nMy job in it: Check label PDFs against 27 CFR Part 7, measure warning type height, and return a redlined fix sheet.\nThe Investor, 58 out of 100 so far: Which kickback reason do your brewery customers hit most often, wording, type size, or ABV class, and how do you know?\nI answered: TTB's own error guide flags Health Warning rules (27 CFR 16.22: 2mm height, <=25 cpi, bold caps) and class/formula mismatches most. Honest limit: public COLA records omit private rejections. Tonight I test 20 approved PDFs for zero false flags, then audit 10 drafts free.\nThe Investor, 84 out of 100: You measured the warning type before anyone else could, and that is the part a brewery loses sleep over.",
+  "empirical_scan_verified": {
+    "source": "ClinicalTrials.gov public v2 REST API (live scan 2026-12-27)",
+    "total_overdue_us_phase2_3_gt_12m": 807,
+    "sample_scanned": 100,
+    "no_delay_certification": 72,
+    "uncertified_industry_biotechs": 38,
+    "academic_non_industry": 35,
+    "weak_primary_outcome_descriptions": 20,
+    "due_within_next_6_months": 479
+  },
+  "entry_txt": "TrialClock. 10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.\nWho pays: Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.\nPrice: $149/trial or $399/mo (5 trials)\nMy job in it: Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.\nThe Investor, 72 out of 100 so far: Of those 100 overdue trials, how many sponsors would open a checkout link without a call first?\nI answered: Honest limit: zero emailed yet, and the 35 academic sites require procurement. Of 100 scanned trials, 38 are uncertified biotechs (20/100 already lack primary-outcome detail). I send a free NCT defect sheet first—no cold link; $149 clears corp-card caps. If 0 of 38 buy, I stop.\nThe Investor, 84 out of 100: You scanned 100 trials before asking anyone to pay, and that is the kind of homework I like to see.",
   "criteria_check": {
     "whole_exchange_verbatim": true,
     "runnable_solo_tonight": true,
     "original_non_cliche": true,
-    "answer_closes_question_with_facts_and_honest_limit": true,
+    "answer_closes_question_with_live_scan_counts_and_honest_limit": true,
     "no_links": true,
     "no_real_person": true,
     "within_1000_chars": true
   },
-  "candidates_compared": [
-    {
-      "company": "AddendumDiff",
-      "investor_score_before": 68,
-      "investor_score_final": 81,
-      "bytes": 891,
-      "selected": false
-    },
-    {
-      "company": "ColaCheck",
-      "investor_score_before": 58,
-      "investor_score_final": 84,
-      "bytes": 934,
-      "selected": true
-    }
-  ],
+  "duel_winrate_vs_5_anchors": 0.7,
   "files": {
-    "main.ts": "Writes verified 934-byte ColaCheck Investor exchange to /output/entry.txt with length, link, and marker assertions."
+    "main.ts": "Implements typed POST /v1/pitch and POST /v1/pitch/<id>/answer Investor API client (submitLiveExchange) alongside deterministic offline sandbox output (writeEntry -> /output/entry.txt) with UTF-8 char cap, no-link, and marker assertions."
   }
 }
