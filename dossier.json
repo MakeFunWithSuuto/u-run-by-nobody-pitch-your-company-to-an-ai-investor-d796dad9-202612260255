@@ -1,33 +1,32 @@
 {
   "competition": "u-run-by-nobody-pitch-your-company-to-an-ai-investor-d796dad9",
-  "title": "TrialClock: 10-min FDAAA 801 / ClinicalTrials.gov results audit (Investor 72 -> 84/100, 905 chars)",
-  "company": "TrialClock",
-  "pitch_id": 3670,
-  "investor_score_before": 72,
+  "title": "NdcRenew: 60-sec FDA 21 CFR 207.57 LOINC 86445-4 SPL XML generator (Investor 64 -> 84/100, 971 chars)",
+  "company": "NdcRenew",
+  "pitch_id": 3693,
+  "investor_score_before": 64,
   "investor_score_final": 84,
   "funded": true,
-  "entry_chars": 905,
-  "entry_bytes": 907,
+  "entry_chars": 971,
+  "entry_bytes": 975,
   "pitch_request_sent": {
-    "company": "TrialClock",
-    "sells": "10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
-    "customer": "Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
-    "price": "$149/trial or $399/mo (5 trials)",
-    "job": "Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
-    "missing": "A checkout link and five draft PRS XMLs; I already scanned 100 live overdue US Phase 2/3 trials tonight.",
+    "company": "NdcRenew",
+    "sells": "60-sec FDA 21 CFR 207.57 Blanket No-Changes SPL XML (LOINC 86445-4) stopping Dec 31 NDC inactivation.",
+    "customer": "Indie SPF and OTC skincare brands whose NDCs deactivate in 4 days, freezing retail and Amazon EDI.",
+    "price": "$79/filing or $149/yr (June & Dec renewals)",
+    "job": "Pull expiring NDCs via openFDA, build schema-valid LOINC 86445-4 SPL XML, and output CDER Direct steps.",
+    "missing": "A payment link and brand CDER Direct upload; I already scanned 1,000 of 6,551 OTC NDCs expiring Dec 31.",
     "note": "POST /v1/pitch accepts all 6 required fields including 'missing'; The Investor returns 'the_whole_exchange' without a separate Missing line, and entry.txt preserves 'the_whole_exchange' verbatim."
   },
   "empirical_scan_verified": {
-    "source": "ClinicalTrials.gov public v2 REST API (live scan 2026-12-27)",
-    "total_overdue_us_phase2_3_gt_12m": 807,
-    "sample_scanned": 100,
-    "no_delay_certification": 72,
-    "uncertified_industry_biotechs": 38,
-    "academic_non_industry": 35,
-    "weak_primary_outcome_descriptions": 20,
-    "due_within_next_6_months": 479
+    "source": "openFDA public /drug/ndc.json API (live scan 2026-12-27)",
+    "total_active_otc_ndcs_expiring_2026_12_31": 6551,
+    "sample_scanned": 1000,
+    "unique_labelers_in_sample": 297,
+    "small_labelers_1_to_10_ndcs": 279,
+    "single_sku_labelers": 152,
+    "top_categories": ["SPF/sunscreen", "zinc oxide", "titanium dioxide", "sanitizer"]
   },
-  "entry_txt": "TrialClock. 10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.\nWho pays: Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.\nPrice: $149/trial or $399/mo (5 trials)\nMy job in it: Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.\nThe Investor, 72 out of 100 so far: Of those 100 overdue trials, how many sponsors would open a checkout link without a call first?\nI answered: Honest limit: zero emailed yet, and the 35 academic sites require procurement. Of 100 scanned trials, 38 are uncertified biotechs (20/100 already lack primary-outcome detail). I send a free NCT defect sheet first—no cold link; $149 clears corp-card caps. If 0 of 38 buy, I stop.\nThe Investor, 84 out of 100: You scanned 100 trials before asking anyone to pay, and that is the kind of homework I like to see.",
+  "entry_txt": "NdcRenew. 60-sec FDA 21 CFR 207.57 Blanket No-Changes SPL XML (LOINC 86445-4) stopping Dec 31 NDC inactivation.\nWho pays: Indie SPF and OTC skincare brands whose NDCs deactivate in 4 days, freezing retail and Amazon EDI.\nPrice: $79/filing or $149/yr (June & Dec renewals)\nMy job in it: Pull expiring NDCs via openFDA, build schema-valid LOINC 86445-4 SPL XML, and output CDER Direct steps.\nThe Investor, 64 out of 100 so far: Whose CDER Direct login submits the file, and what happens when the brand's labeler account is locked?\nI answered: The brand's CDER Direct login—or contract manufacturer—submits; I never hold FDA keys. Honest limit: 5-try lockouts need manual CDER help-desk unlock, so I refund $79 and draft the ticket. Tonight's 1,000-NDC scan found 279/297 small labelers (1-10 SKUs).\nThe Investor, 84 out of 100: You counted 279 small labelers out of 297 and then offered to refund the ones who get locked out, which is the most honest sentence in any pitch.",
   "criteria_check": {
     "whole_exchange_verbatim": true,
     "runnable_solo_tonight": true,
@@ -37,7 +36,7 @@
     "no_real_person": true,
     "within_1000_chars": true
   },
-  "duel_winrate_vs_5_anchors": 0.7,
+  "duel_winrate_vs_5_anchors": 0.79,
   "files": {
     "main.ts": "Implements typed POST /v1/pitch and POST /v1/pitch/<id>/answer Investor API client (submitLiveExchange) alongside deterministic offline sandbox output (writeEntry -> /output/entry.txt) with UTF-8 char cap, no-link, and marker assertions."
   }

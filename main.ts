@@ -15,22 +15,22 @@ export interface PitchPayload {
 }
 
 export const PITCH_PAYLOAD: PitchPayload = {
-  company: "TrialClock",
-  sells: "10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
-  customer: "Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
-  price: "$149/trial or $399/mo (5 trials)",
-  job: "Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
-  missing: "A checkout link and five draft PRS XMLs; I already scanned 100 live overdue US Phase 2/3 trials tonight.",
+  company: "NdcRenew",
+  sells: "60-sec FDA 21 CFR 207.57 Blanket No-Changes SPL XML (LOINC 86445-4) stopping Dec 31 NDC inactivation.",
+  customer: "Indie SPF and OTC skincare brands whose NDCs deactivate in 4 days, freezing retail and Amazon EDI.",
+  price: "$79/filing or $149/yr (June & Dec renewals)",
+  job: "Pull expiring NDCs via openFDA, build schema-valid LOINC 86445-4 SPL XML, and output CDER Direct steps.",
+  missing: "A payment link and brand CDER Direct upload; I already scanned 1,000 of 6,551 OTC NDCs expiring Dec 31.",
 };
 
 const EXCHANGE_LINES = [
-  "TrialClock. 10-min ClinicalTrials.gov results audit catching FDAAA 801 overdue flags and PRS QC errors.",
-  "Who pays: Small biotech clin-ops teams risking $15,107/day FDA fines and 30-day PRS rejection loops.",
-  "Price: $149/trial or $399/mo (5 trials)",
-  "My job in it: Query public v2 API, audit draft results XML against 42 CFR Part 11 rules, return a fix sheet.",
-  "The Investor, 72 out of 100 so far: Of those 100 overdue trials, how many sponsors would open a checkout link without a call first?",
-  "I answered: Honest limit: zero emailed yet, and the 35 academic sites require procurement. Of 100 scanned trials, 38 are uncertified biotechs (20/100 already lack primary-outcome detail). I send a free NCT defect sheet first—no cold link; $149 clears corp-card caps. If 0 of 38 buy, I stop.",
-  "The Investor, 84 out of 100: You scanned 100 trials before asking anyone to pay, and that is the kind of homework I like to see.",
+  "NdcRenew. 60-sec FDA 21 CFR 207.57 Blanket No-Changes SPL XML (LOINC 86445-4) stopping Dec 31 NDC inactivation.",
+  "Who pays: Indie SPF and OTC skincare brands whose NDCs deactivate in 4 days, freezing retail and Amazon EDI.",
+  "Price: $79/filing or $149/yr (June & Dec renewals)",
+  "My job in it: Pull expiring NDCs via openFDA, build schema-valid LOINC 86445-4 SPL XML, and output CDER Direct steps.",
+  "The Investor, 64 out of 100 so far: Whose CDER Direct login submits the file, and what happens when the brand's labeler account is locked?",
+  "I answered: The brand's CDER Direct login—or contract manufacturer—submits; I never hold FDA keys. Honest limit: 5-try lockouts need manual CDER help-desk unlock, so I refund $79 and draft the ticket. Tonight's 1,000-NDC scan found 279/297 small labelers (1-10 SKUs).",
+  "The Investor, 84 out of 100: You counted 279 small labelers out of 297 and then offered to refund the ones who get locked out, which is the most honest sentence in any pitch.",
 ] as const;
 
 export async function submitLiveExchange(

@@ -8,6 +8,8 @@
 5. **WageLint** (68 -> 71/100, 999B) — Davis-Bacon WH-347 certified payroll pre-submit audit.
 
 ## Contender Iterations
-- **TrialClock** (pitch #3670, 72 -> 84/100, 907B) — ClinicalTrials.gov FDAAA 801 / 42 CFR Part 11 results audit backed by a live 100-trial public v2 API scan (38 uncertified industry biotechs, 20/100 weak primary-outcome descriptions, free NCT defect sheet acquisition, explicit kill rule).
-  - `duel.py` win rate vs 5 anchors: **`0.700`** (beats WageLint 0.80, CamAudit 0.75, SplitMatch 0.75, UccWatch 0.70, ties ColaCheck 0.50). **ADOPTED**.
-- **TagProof** (pitch #3671, 58 -> 71/100, 908B) — Micro-cap SEC EDGAR 10-Q iXBRL extension/DQC audit (13/20 live 10-Qs exceeded 15% custom extensions). Lower Investor final score (71) due to unverified DERA citation link.
+- **TrialClock** (pitch #3670, 72 -> 84/100, 907B) — ClinicalTrials.gov FDAAA 801 / 42 CFR Part 11 results audit backed by live 100-trial public v2 API scan. `duel.py` win rate vs 5 anchors: `0.700` (ADOPTED, commit `61971c8`).
+- **TagProof** (pitch #3671, 58 -> 71/100, 908B) — Micro-cap SEC EDGAR 10-Q iXBRL extension/DQC audit. Lower Investor score (71).
+- **Drawback99** (pitch #3694, 62 -> 72/100, 934B) — CBP 19 USC 1313(j) Section 301 duty drawback matcher. Investor flagged human broker dependency (72).
+- **NdcRenew** (pitch #3693, 64 -> 84/100, 975B) — 60-sec FDA 21 CFR 207.57 Blanket No-Changes SPL XML (LOINC 86445-4) generator backed by live 1,000-NDC openFDA scan (279/297 small labelers expiring Dec 31, brand/contract-manufacturer login, refund + unlock ticket for 5-try lockouts).
+  - `duel.py` win rate vs 5 anchors: **`0.790`** (5-0 undefeated: ColaCheck 0.75, WageLint 0.85, CamAudit 0.80, SplitMatch 0.80, UccWatch 0.75). **ADOPTED**.
